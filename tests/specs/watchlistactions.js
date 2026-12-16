@@ -111,6 +111,8 @@ describe( 'Watchlist actions', () => {
 	it( 'should list and remove a watched page on Special:EditWatchlist', async () => {
 		await setWatched( otherApi, name, true );
 
+		await browser.deleteAllCookies();
+		await LoginPage.login( otherUser, otherPassword );
 		await EditWatchlistPage.open( name );
 		await expect( EditWatchlistPage.title( name ) ).toExist();
 
@@ -120,7 +122,7 @@ describe( 'Watchlist actions', () => {
 		await expect( successMessage ).toHaveText( expect.stringContaining( 'A single page was removed' ) );
 		await expect( successMessage ).toHaveText( expect.stringContaining( name ) );
 		await expect( EditWatchlistPage.title( name ) ).not.toExist();
-		expect( await isWatched( adminApi, name ) ).toBe( false );
+		expect( await isWatched( otherApi, name ) ).toBe( false );
 	} );
 
 	it( 'should also watch the talk page when watching a page', async () => {
